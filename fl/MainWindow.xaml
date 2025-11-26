@@ -1,0 +1,80 @@
+﻿<Window x:Class="fl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Słówka" Height="600" Width="1000">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Button x:Name="BtnLoadSets" Content="Wczytaj (.csv)" Click="BtnLoadSets_Click" Margin="0,0,8,0"/>
+            <Button x:Name="BtnImportJson" Content="Importuj (.json)" Click="BtnImportJson_Click" Margin="0,0,8,0"/>
+            <ComboBox x:Name="ComboSets" Width="220" DisplayMemberPath="Name" SelectionChanged="ComboSets_SelectionChanged" />
+            <Button x:Name="BtnExportJson" Content="Eksportuj (.json)" Click="BtnExportJson_Click" Margin="8,0,0,0"/>
+            <Button x:Name="BtnSaveCsv" Content="Zapisz (.csv)" Click="BtnSaveCsv_Click" Margin="8,0,0,0"/>
+            <Label Content="Kierunek:" Margin="12,0,4,0" VerticalAlignment="Center"/>
+            <ComboBox x:Name="ComboDirection" Width="160" SelectedIndex="0">
+                <ComboBoxItem>Polski → Angielski</ComboBoxItem>
+                <ComboBoxItem>Angielski → Polski</ComboBoxItem>
+            </ComboBox>
+            <Button x:Name="BtnStartTest" Content="Start testu" Click="BtnStartTest_Click" Margin="12,0,0,0"/>
+            <Button x:Name="BtnStopTest" Content="Stop testu" Click="BtnStopTest_Click" Margin="8,0,0,0" IsEnabled="False"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                <TextBlock Text="Słowo:" FontSize="18" FontWeight="Bold" />
+                <TextBlock x:Name="TxtPrompt" Text="—" FontSize="32" Margin="0,8,0,12"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBox x:Name="TxtAnswer" Width="360" Height="34" FontSize="16" KeyDown="TxtAnswer_KeyDown"/>
+                    <Button Content="Sprawdź" Click="BtnCheck_Click" Margin="8,0,0,0" Height="34"/>
+                    <Button Content="Pokaż odpowiedź" Click="BtnShowAnswer_Click" Margin="8,0,0,0" Height="34"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="Następne" Click="BtnNext_Click" Width="100"/>
+                    <Label x:Name="LblDifficulty" Content="Poziom: -" Margin="12,8,0,0"/>
+                    <Label x:Name="LblProgress" Content="0 / 0" Margin="12,8,0,0"/>
+                </StackPanel>
+
+                <GroupBox Header="Tryb testu" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="LblTestInfo" Text="Test nieaktywny" />
+                        <TextBlock x:Name="LblScore" Text="Wynik: 0 / 0" />
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <GroupBox Header="Zestawy i edycja" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock x:Name="LblSetInfo" Text="Brak zestawu" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="LblTotals" Text="Słów w zestawie: 0" />
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button Content="Dodaj" Click="BtnAddWord_Click" Width="70"/>
+                            <Button Content="Edytuj" Click="BtnEditWord_Click" Width="70" Margin="8,0,0,0"/>
+                            <Button Content="Usuń" Click="BtnDeleteWord_Click" Width="70" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <ListBox x:Name="ListWords" Height="220" DisplayMemberPath="Polish" Margin="0,8,0,0" SelectionMode="Single"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Statystyki użytkownika" Margin="0,8,0,8">
+                    <StackPanel>
+                        <TextBlock x:Name="LblTestsCount" Text="Testy: 0"/>
+                        <TextBlock x:Name="LblAccuracy" Text="Dokładność: 0 %"/>
+                        <TextBlock Text="Najczęstsze błędy:" Margin="0,8,0,4"/>
+                        <ListBox x:Name="ListErrors" Height="180"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
